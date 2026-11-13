@@ -1,0 +1,76 @@
+//BookManager_FinalProject.js
+//refer to Lab 7 for planning the API
+
+async function searchBooks(event){
+    event.preventDefault();//prevents refreshing
+    const bookName = document.getElementById('bookName').value.trim();
+    const formattedBookName = encodeURIComponent(bookName).replace(/%20/g, '+');
+    //Get elements
+    const bookTable = document.getElementById('bookTable');
+    const bookResults = document.getElementById('bookResults');
+    //clear previous search results
+    bookResults.innerHTML = '';
+    bookTable.style.display = 'none';
+    
+    try{//insert the API link here!!!!!
+        //use the {formattedBookName} to convert spaces to +++++
+        const storeBooks = await fetch(`https://openlibrary.org/search.json?title=${formattedBookName}&limit=20&fields=key,title,author_name,first_publish_year,publisher,cover_i`)
+        .then((result) => {
+            if (!result.ok){
+                throw new Error('Request failed!');
+            }else{
+                return result.json();
+            }
+        });
+
+        const storeBooksFiltered = storeBooks.docs.slice(0, 20);//the main reason why table is not showing up!!!!
+        console.log(storeBooksFiltered);
+
+        //loop through books and create the table
+        storeBooksFiltered.forEach((book) => {
+            const tableRow = document.createElement('tr');
+            const bookTitle = document.createElement('td');
+            const bookAuthor = document.createElement('td');
+            const bookPublished = document.createElement('td');
+            const bookPublisher = document.createElement('td');
+            const bookCover = document.createElement('td');
+            const readingList = document.createElement('td');
+            //get title and author information
+            bookTitle.textContent = book['title'];
+            bookAuthor.textContent = book['author_name']
+                ? book['author_name'].join(', ')
+                : 'Unknown Author';
+            bookPublished.textContent =
+                book['first_publish_year'] || 'Unknown';
+            bookPublisher.textContent = book['publisher']
+                ? book['publisher'].join(', ')
+                : 'Unknown Publisher';
+            //figure out how to get book covers!!!!
+
+            //add a readling list button
+            const readinglistButton = document.createElement('button');
+            readinglistButton.type = 'button';
+            readinglistButton.textContent = 'Add to Reading List';
+            readinglistButton.addEventListener('click', () => {
+                addToReadingList(book, readinglistButton);
+            });
+            readingList.appendChild(readinglistButton);
+            tableRow.appendChild(bookTitle);
+            tableRow.appendChild(bookAuthor);
+            tableRow.appendChild(bookPublished);
+            tableRow.appendChild(bookPublisher);
+            tableRow.appendChild(bookCover);
+            tableRow.appendChild(readingList);
+
+            bookResults.appendChild(tableRow);
+        });
+
+        if (storeBooksFiltered.length > 0){
+            bookTable.style.display = 'table';
+        }
+
+    } catch (error) {
+        console.error(error);
+        statusMessage.textContent = 'Theres and Error for Searching Books';
+    } 
+}
