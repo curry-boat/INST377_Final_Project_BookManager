@@ -74,3 +74,5 @@ async function searchBooks(event){
         statusMessage.textContent = 'Theres and Error for Searching Books';
     } 
 }
+
+window.onload(searchBooks);
