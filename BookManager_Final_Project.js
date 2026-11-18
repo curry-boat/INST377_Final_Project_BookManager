@@ -46,13 +46,14 @@ async function searchBooks(event){
                 ? book['publisher'].join(', ')
                 : 'Unknown Publisher';
             //figure out how to get book covers!!!!
-            if(book.cover_i){
+            //This section caused the API to not work: it needs backticks
+            if (book.cover_i) {
                 const coverImage = document.createElement('img');
-                coverImage.src = https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
-                coverImage.alt = 'Cover of ${book.cover_i}';
+                coverImage.src = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
+                coverImage.alt = `Cover of ${book.title}`;
                 coverImage.width = 80;
                 bookCover.appendChild(coverImage);
-            }else{
+            } else {
                 bookCover.textContent = 'Book Cover Unavailable';
             }
 
