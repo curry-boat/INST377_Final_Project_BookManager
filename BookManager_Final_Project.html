@@ -22,6 +22,20 @@
             .main_menu {
                 text-align: flex;
             }
+            #bookTable{
+                display: none;
+                width: 90%;
+                margin: 25px;
+                border-collapse: collapse;
+            }
+            th{
+                padding: 15px;
+                text-align: center;
+            }
+            td{
+                padding: 15px;
+                text-align: center;
+            }
             
 
         </style>
@@ -42,13 +56,9 @@
                 <a href = "BookManager_ReadingList_Final_Project.html">Reading List</a>
             </nav> -->
 
-            <form onsubmit = "searchBooks(events)">
+            <form onsubmit = "searchBooks(event)">
                 <label for = "bookTitle">Enter a book title:</label>
                 <input type = "text" id = "bookTitle">
-                <br>
-                <br>
-                <label for = "bookTranslator">Enter a book translator:</label>
-                <input type = "text" id = "bookTranslator">
                 <br>
                 <br>
                 <label for = "bookAuthor">Enter a book author:</label>
@@ -70,17 +80,10 @@
             <table id = "bookTable">
                 <tr>
                     <th>Title: </th>
-                   
                     <th>Author: </th>
-                   
-                    <th>Translator: </th>
-                    
                     <th>Published: </th>
-                   
                     <th>Publication Company: </th>
-                 
                     <th>Book cover: </th>
-                   
                     <th>Reading List</th>
                     <!--Add the reading list button to every book possible
                     <input type = "submit" value = "Add to Reading List"> -->

@@ -3,7 +3,7 @@
 
 async function searchBooks(event){
     event.preventDefault();//prevents refreshing
-    const bookName = document.getElementById('bookName').value.trim();
+    const bookName = document.getElementById('bookTitle').value.trim();
     const formattedBookName = encodeURIComponent(bookName).replace(/%20/g, '+');
     //Get elements
     const bookTable = document.getElementById('bookTable');
@@ -46,6 +46,15 @@ async function searchBooks(event){
                 ? book['publisher'].join(', ')
                 : 'Unknown Publisher';
             //figure out how to get book covers!!!!
+            if(book.cover_i){
+                const coverImage = document.createElement('img');
+                coverImage.src = https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
+                coverImage.alt = 'Cover of ${book.cover_i}';
+                coverImage.width = 80;
+                bookCover.appendChild(coverImage);
+            }else{
+                bookCover.textContent = 'Book Cover Unavailable';
+            }
 
             //add a readling list button
             const readinglistButton = document.createElement('button');
@@ -70,9 +79,7 @@ async function searchBooks(event){
         }
 
     } catch (error) {
-        console.error(error);
-        statusMessage.textContent = 'Theres and Error for Searching Books';
+        console.error('Theres an Error while searching for books!', error);
+        
     } 
 }
-
-window.onload(searchBooks);
