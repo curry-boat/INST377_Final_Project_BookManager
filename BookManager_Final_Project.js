@@ -1,10 +1,21 @@
 //BookManager_FinalProject.js
 //refer to Lab 7 for planning the API
+//Need to fix the author, publisher, year search engine!!!!!
 
 async function searchBooks(event){
     event.preventDefault();//prevents refreshing
     const bookName = document.getElementById('bookTitle').value.trim();
+    //How to solve the author, publisher, year search issue:
+    const bookAuthor = document.getElementById('bookAuthor').value.trim();
+    const bookPublisher = document.getElementById('bookPublisher').value.trim();
+    const bookYear = document.getElementById('bookPublished').value.trim(); //year
+
     const formattedBookName = encodeURIComponent(bookName).replace(/%20/g, '+');
+     //How to solve the author, publisher, year search issue:
+    const formattedBookAuthor = encodeURIComponent(bookAuthor).replace(/%20/g, '+');
+    const formattedBookPublisher = encodeURIComponent(bookPublisher).replace(/%20/g, '+');
+    const formattedBookYear = encodeURIComponent(bookYear).replace(/%20/g, '+');
+
     //Get elements
     const bookTable = document.getElementById('bookTable');
     const bookResults = document.getElementById('bookResults');
@@ -58,6 +69,7 @@ async function searchBooks(event){
             }
 
             //add a readling list button
+            //figure out how to get the readinglist button to work
             const readinglistButton = document.createElement('button');
             readinglistButton.type = 'button';
             readinglistButton.textContent = 'Add to Reading List';
