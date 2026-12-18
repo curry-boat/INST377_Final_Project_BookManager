@@ -1,7 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
+//const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -42,31 +42,25 @@ app.post('/readinglist', async (req, res) => {
   console.log('Attempting to add book to your reading list');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const bookName = req.body.bookName;
+  const bookTitle = req.body.bookTitle;
   const bookAuthor = req.body.bookAuthor;
+  const bookPublishYear = req.body.bookPublishYear;
   const bookPublisher = req.body.bookPublisher;
-  const bookYear = req.body.bookPublishedYear;
+  const bookCover = req.body.bookCover;
 
   //const firstName = req.body.firstName;
   //const lastName = req.body.lastName;
   //const state = req.body.state;
 
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
-
   const { data, error } = await supabase
-    .from('customer')
+    .from('readinglist')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        book_title: bookTitle,
+        book_author: bookAuthor,
+        book_publish_year: bookPublishYear,
+        book_publisher: bookPublisher,
+        book_cover: bookCover
       },
     ])
     .select();

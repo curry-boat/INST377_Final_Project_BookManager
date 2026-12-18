@@ -49,24 +49,32 @@ async function loadReadingListDatabase(){
         table.appendChild(tableRow)
 
         //Add Data to the table
-        resultJson.forEach((customer) => {
-            const customerTableRow = document.createElement('tr');
-            const customerTableFirstName = document.createElement('td');
-            const customerTableLastName = document.createElement('td');
-            const customerTableState = document.createElement('td');
+        resultJson.forEach((book) => {
+            const bookTableRow = document.createElement('tr');
+            const bookTableTitle = document.createElement('td');
+            const bookTableAuthor = document.createElement('td');
+            const bookTablePublishYear = document.createElement('td');
+            const bookTablePublisher = document.createElement('td');
+            const bookTableCover = document.createElement('td');
 
-            customerTableFirstName.innerHTML = customer['customer_first_name']
-            customerTableLastName.innerHTML = customer['customer_last_name']
-            customerTableState.innerHTML = customer['customer_state']
+            bookTableTitle.innerHTML = book['bookTitle']
+            bookTableAuthor.innerHTML = book['bookAuthor']
+            bookTablePublishYear.innerHTML = book['bookPublishYear']
+            bookTablePublisher.innerHTML = book['bookPublisher']
+            bookTableCover.innerHTML = book['bookCover']
 
-            customerTableRow.appendChild(customerTableFirstName);
-            customerTableRow.appendChild(customerTableLastName);
-            customerTableRow.appendChild(customerTableState);
+            bookTableRow.appendChild(bookTableTitle);
+            bookTableRow.appendChild(bookTableAuthor);
+            bookTableRow.appendChild(bookTablePublishYear);
+            bookTableRow.appendChild(bookTablePublisher);
+            bookTableRow.appendChild(bookTableCover);
 
-            table.appendChild(customerTableRow);
+            table.appendChild(bookTableRow);
 
         });
-        const preExistingTable = document.getElementById('customerInfoTable');
+        const preExistingTable = document.getElementById('readingListTable'); 
+        //replace it with readinglist table
+       // - prevents duplicating tables when adding new books
         if(preExistingTable){
             preExistingTable.remove();
         }
