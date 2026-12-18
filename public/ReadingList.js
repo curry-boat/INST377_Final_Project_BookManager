@@ -78,7 +78,7 @@ async function loadReadingListDatabase(){
         if(preExistingTable){
             preExistingTable.remove();
         }
-        document.body.appendChild(table);
+        document.getElementById('readingListContainer').appendChild(table); //update this
     });
 }
 
