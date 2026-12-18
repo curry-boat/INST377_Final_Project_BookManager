@@ -1,11 +1,31 @@
 <html>
     <head>
-        <title>My Reading List</title>
+        <title>BookManager - Reading List</title>
         <script src="ReadingList.js" defer></script>
     </head>
 
+    <style>
+        h1{
+            text-align: left;
+        }
+        body {
+            background-color: lightskyblue;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+    </style>
+
+
     <body>
         <h1>My Reading List</h1>
+        <!--Main Menu-->
+        <div class = "main_menu">
+        <!--add the buttons-->
+            <div><a class = "homePage" href = "BookManager_Final_Project.html">Home</a></div>
+            <div><a class = "aboutPage" href = "BookManager_About_Final_Project.html">About</a></div>
+            <div><a class = "helpPage" href = "BookManager_Help_Final_Project.html">Help</a></div>
+            <div><a class = "readinglistPage" href = "BookManager_ReadingList_Final_Project.html">Reading List</a></div>   
+        </div>
+        
         <form onsubmit = "createReadingList(); return false;">
             <label for = "bookTitle">Book Title:</label>
             <input type = "text" id = "bookTitle">

@@ -8,7 +8,7 @@ async function searchBooks(event){
     //How to solve the author, publisher, year search issue:
     const bookAuthor = document.getElementById('bookAuthor').value.trim();
     const bookPublisher = document.getElementById('bookPublisher').value.trim();
-    const bookYear = document.getElementById('bookPublishedYear').value.trim(); //year
+    const bookYear = document.getElementById('bookPublishYear').value.trim(); //year
 
     const formattedBookName = encodeURIComponent(bookName).replace(/%20/g, '+');
      //How to solve the author, publisher, year search issue:
