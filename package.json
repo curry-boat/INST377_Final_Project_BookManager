@@ -13,9 +13,9 @@
   "license": "ISC",
   "author": "Carina Costa",
   "type": "commonjs",
-  "main": "BookManager_Final_Project.js",
+  "main": "index.js",
   "scripts": {
-    "start": "nodemon -e '*'",
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

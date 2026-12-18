@@ -8,7 +8,7 @@ async function searchBooks(event){
     //How to solve the author, publisher, year search issue:
     const bookAuthor = document.getElementById('bookAuthor').value.trim();
     const bookPublisher = document.getElementById('bookPublisher').value.trim();
-    const bookYear = document.getElementById('bookPublished').value.trim(); //year
+    const bookYear = document.getElementById('bookPublishedYear').value.trim(); //year
 
     const formattedBookName = encodeURIComponent(bookName).replace(/%20/g, '+');
      //How to solve the author, publisher, year search issue:
@@ -42,7 +42,7 @@ async function searchBooks(event){
             const tableRow = document.createElement('tr');
             const bookTitle = document.createElement('td');
             const bookAuthor = document.createElement('td');
-            const bookPublished = document.createElement('td');
+            const bookPublishYear = document.createElement('td');
             const bookPublisher = document.createElement('td');
             const bookCover = document.createElement('td');
             const readingList = document.createElement('td');
@@ -51,7 +51,7 @@ async function searchBooks(event){
             bookAuthor.textContent = book['author_name']
                 ? book['author_name'].join(', ')
                 : 'Unknown Author';
-            bookPublished.textContent =
+            bookPublishYear.textContent =
                 book['first_publish_year'] || 'Unknown';
             bookPublisher.textContent = book['publisher']
                 ? book['publisher'].join(', ')
@@ -79,7 +79,7 @@ async function searchBooks(event){
             readingList.appendChild(readinglistButton);
             tableRow.appendChild(bookTitle);
             tableRow.appendChild(bookAuthor);
-            tableRow.appendChild(bookPublished);
+            tableRow.appendChild(bookPublishYear);
             tableRow.appendChild(bookPublisher);
             tableRow.appendChild(bookCover);
             tableRow.appendChild(readingList);

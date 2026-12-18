@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <title>My Reading List</title>
+        <script src="ReadingList.js" defer></script>
+    </head>
+
+    <body>
+        <h1>My Reading List</h1>
+        <form onsubmit = "createReadingList(); return false;">
+            <label for = "bookTitle">Book Title:</label>
+            <input type = "text" id = "bookTitle">
+            <br>
+            <label for = "bookAuthor">Book Author:</label>
+            <input type = "text" id = "bookAuthor">
+            <br>
+            <label for = "bookPublishYear">Book Publish Year:</label>
+            <input type = "text" id = "bookPublishYear">
+            <br>
+            <label for = "bookPublisher">Book Publisher:</label>
+            <input type = "text" id = "bookPublisher">
+            <br>
+            <label for = "bookCover">Book Cover:</label>
+            <input type = "text" id = "bookCover">
+            <br>
+            <br>
+            <!--Add a button for the user to remove books from their lists-->
+            <input type = "submit" name = "Remove From My Reading List">
+
+        </form>
+    </body>
+
+</html>

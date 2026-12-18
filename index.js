@@ -16,14 +16,15 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
+//Change it to BookManager.html
 app.get('/', (req, res) => {
-    res.sendFile('public/Customers.html', { root: __dirname });
+    res.sendFile('public/BookManager_Final_Project.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/readinglist', async (req, res) => {
+  console.log('Loading Reading List.....');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase.from('readinglist').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,13 +38,18 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/readinglist', async (req, res) => {
+  console.log('Attempting to add book to your reading list');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
+  const bookName = req.body.bookName;
+  const bookAuthor = req.body.bookAuthor;
+  const bookPublisher = req.body.bookPublisher;
+  const bookYear = req.body.bookPublishedYear;
+
+  //const firstName = req.body.firstName;
+  //const lastName = req.body.lastName;
+  //const state = req.body.state;
 
   if (!isValidStateAbbreviation(state)) {
     console.log(`State: ${state} is Invalid`);
