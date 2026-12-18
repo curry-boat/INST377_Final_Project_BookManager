@@ -50,7 +50,7 @@ async function searchBooks(event){
     
         try{//insert the API link here!!!!!
         //use the {formattedBookName} to convert spaces to +++++
-        const storeBooks = await fetch(`https://openlibrary.org/search.json?title=${formattedBookName}&limit=20&fields=key,title,author_name,first_publish_year,publisher,cover_i`)
+        const storeBooks = await fetch(`/books?title=${formattedBookName}`)
         .then((result) => {
             if (!result.ok){
                 throw new Error('Request failed!');
