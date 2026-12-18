@@ -56,12 +56,12 @@ async function loadReadingListDatabase(){
             const bookTablePublishYear = document.createElement('td');
             const bookTablePublisher = document.createElement('td');
             const bookTableCover = document.createElement('td');
-
-            bookTableTitle.innerHTML = book['bookTitle']
-            bookTableAuthor.innerHTML = book['bookAuthor']
-            bookTablePublishYear.innerHTML = book['bookPublishYear']
-            bookTablePublisher.innerHTML = book['bookPublisher']
-            bookTableCover.innerHTML = book['bookCover']
+            //change from innerHTML to .textContent
+            bookTableTitle.textContent = book['book_title'];
+            bookTableAuthor.textContent = book['book_author'];
+            bookTablePublishYear.textContent = book['book_publish_year'];
+            bookTablePublisher.textContent = book['book_publisher'];
+            bookTableCover.textContent = book['book_cover'];
 
             bookTableRow.appendChild(bookTableTitle);
             bookTableRow.appendChild(bookTableAuthor);
