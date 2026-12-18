@@ -2,7 +2,14 @@
 
 async function loadReadingListDatabase(){
     await fetch('/readinglist') 
-    .then((result) => result.json())
+    .then((result) => {
+        if(!result.ok){
+            throw new Error('Unable to load your reading list!');
+        }else{
+            return result.json();
+        }
+    })
+
     .then((resultJson) => {
         console.log('Result JSON', resultJson);
         const table = document.createElement('table');

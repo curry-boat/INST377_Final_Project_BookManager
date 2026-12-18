@@ -38,7 +38,9 @@ app.get('/books', async(req, res) => {
         res.json(storeBooks);
     }catch (error) {
         console.error('Theres an Error while searching for books!', error);
-        //res.status(500).json({});
+        res.status(500).json({
+          message: 'An error occurred while searching for books'
+          });
       }
 });
 
