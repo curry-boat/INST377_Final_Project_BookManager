@@ -1,19 +1,4 @@
-async function createReadingList(){
-    await fetch('/readinglist', {
-        method: 'POST',
-        body: JSON.stringify({
-            bookTitle: `${document.getElementById('bookTitle').value}`,
-            bookAuthor: `${document.getElementById('bookAuthor').value}`,
-            bookPublishYear: `${document.getElementById('bookPublishYear').value}`,
-            bookPublisher: `${document.getElementById('bookPublisher').value}`,
-            bookCover: `${document.getElementById('bookCover').value}`,
-        }),
-        headers: {
-            'content-type': 'application/json',
-        },
-    }).then((result) => result.json());
-    await loadReadingListDatabase();
-}
+
 
 async function loadReadingListDatabase(){
     await fetch('/readinglist') 
@@ -61,7 +46,17 @@ async function loadReadingListDatabase(){
             bookTableAuthor.textContent = book['book_author'];
             bookTablePublishYear.textContent = book['book_publish_year'];
             bookTablePublisher.textContent = book['book_publisher'];
-            bookTableCover.textContent = book['book_cover'];
+            //bookTableCover.textContent = book['book_cover'];
+            //if book covers were available
+            if (book.book_cover) {
+                const coverImage = document.createElement('img');
+                coverImage.src = `https://covers.openlibrary.org/b/id/${book.book_cover}-M.jpg`;
+                coverImage.alt = book.book_title;
+                coverImage.width = 80;//image width
+                bookTableCover.appendChild(coverImage);
+            } else {
+                bookTableCover.textContent = 'Book Cover Unavailable';
+            }
 
             bookTableRow.appendChild(bookTableTitle);
             bookTableRow.appendChild(bookTableAuthor);

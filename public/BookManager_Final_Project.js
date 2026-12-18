@@ -14,8 +14,16 @@ async function addToReadingList(book, readinglistButton){
         headers: {
             'content-type': 'application/json',
         },
-    }).then((result) => result.json());
-    await loadReadingListDatabase();
+    }).then((result) => {
+        if (!result.ok){
+                throw new Error('Request failed!');
+            }else{
+                return result.json();
+            }
+    }); //Add the ability to add books to reading list
+    readinglistButton.textContent = 'Added to Reading List';
+    readinglistButton.disabled = true;
+    //await loadReadingListDatabase();
 }
 
 
@@ -40,7 +48,7 @@ async function searchBooks(event){
     bookResults.innerHTML = '';
     bookTable.style.display = 'none';
     
-    try{//insert the API link here!!!!!
+        try{//insert the API link here!!!!!
         //use the {formattedBookName} to convert spaces to +++++
         const storeBooks = await fetch(`https://openlibrary.org/search.json?title=${formattedBookName}&limit=20&fields=key,title,author_name,first_publish_year,publisher,cover_i`)
         .then((result) => {

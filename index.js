@@ -21,6 +21,27 @@ app.get('/', (req, res) => {
     res.sendFile('public/BookManager_Final_Project.html', { root: __dirname });
 });
 
+app.get('/books', async(req, res) => {
+  const bookName = req.query.title || '';
+  const formattedBookName = encodeURIComponent(bookName).replace(/%20/g, '+');
+  //move Open Library API requests here and retrieve the results
+  try{//insert the API link here!!!!!
+        //use the {formattedBookName} to convert spaces to +++++
+        const storeBooks = await fetch(`https://openlibrary.org/search.json?title=${formattedBookName}&limit=20&fields=key,title,author_name,first_publish_year,publisher,cover_i`)
+        .then((result) => {
+            if (!result.ok) {
+                throw new Error('Request failed!');
+            }else{
+                return result.json();
+            }
+        });
+        res.json(storeBooks);
+    }catch (error) {
+        console.error('Theres an Error while searching for books!', error);
+        //res.status(500).json({});
+      }
+});
+
 app.get('/readinglist', async (req, res) => {
   console.log('Loading Reading List.....');
 
