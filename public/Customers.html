@@ -10,13 +10,13 @@
         <h1>Our Customers!</h1>
         <form onsubmit = "createCustomer(); return false;">
             <label for = "firstName">First Name:</label>
-            <input type = "text" id = "firstName">
+            <input type = "text" id = "firstName" required>
             <br>
             <label for = "lastName">Last Name:</label>
-            <input type = "text" id = "lastName">
+            <input type = "text" id = "lastName" required>
             <br>
             <label for = "state">State:</label>
-            <input type = "text" id = "state" maxlength = "2">
+            <input type = "text" id = "state" maxlength = "2" required>
             <br>
             <br>
             <input type = "submit" name = "Add Customer">

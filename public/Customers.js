@@ -1,9 +1,26 @@
+
+async function createCustomer(){
+    await fetch('/customer', {
+        method: 'POST',
+        body: JSON.stringify({
+            firstName: `${document.getElementById('firstName').value}`,
+            lastName: `${document.getElementById('lastName').value}`,
+            state: `${document.getElementById('state').value}`
+        }),
+        headers: {
+            'content-type': 'application/json',
+        },
+    }).then((result) => result.json());
+    await loadCustomerDatabase();
+}
+
 async function loadCustomerDatabase(){
     await fetch('/customers') 
     .then((result) => result.json())
     .then((resultJson) => {
         console.log('Result JSON', resultJson);
         const table = document.createElement('table');
+        table.setAttribute('id', 'customerInfoTable')
         const tableRow = document.createElement('tr');
     
         const tableHeadingFirstName = document.createElement('th');
@@ -39,6 +56,10 @@ async function loadCustomerDatabase(){
             table.appendChild(customerTableRow);
 
         });
+        const preExistingTable = document.getElementById('customerInfoTable');
+        if(preExistingTable){
+            preExistingTable.remove();
+        }
         document.body.appendChild(table);
     });
 }
