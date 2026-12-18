@@ -1,6 +1,23 @@
 //BookManager_FinalProject.js
 //refer to Lab 7 for planning the API
 //Need to fix the author, publisher, year search engine!!!!!
+async function addToReadingList(book, readinglistButton){
+    await fetch('/readinglist', {
+        method: 'POST',
+        body: JSON.stringify({
+            bookTitle: book.title,
+            bookAuthor: book.author_name?.join(', ') || 'Unknown',
+            bookPublishYear: book.first_publish_year || null,
+            bookPublisher: book.publisher?.join(', ') || 'Unknown',
+            bookCover: book.cover_i || null
+        }),
+        headers: {
+            'content-type': 'application/json',
+        },
+    }).then((result) => result.json());
+    await loadReadingListDatabase();
+}
+
 
 async function searchBooks(event){
     event.preventDefault();//prevents refreshing
