@@ -17,28 +17,11 @@
 
     <body>
         <h1>My Reading List</h1>
-        
-        <form onsubmit = "createReadingList(); return false;">
-            <label for = "bookTitle">Book Title:</label>
-            <!--<input type = "text" id = "bookTitle">-->
-            <br>
-            <label for = "bookAuthor">Book Author:</label>
-            <!--<input type = "text" id = "bookAuthor">-->
-            <br>
-            <label for = "bookPublishYear">Book Publish Year:</label>
-            <!--<input type = "text" id = "bookPublishYear">-->
-            <br>
-            <label for = "bookPublisher">Book Publisher:</label>
-            <!--<input type = "text" id = "bookPublisher">-->
-            <br>
-            <label for = "bookCover">Book Cover:</label>
-            <!--<input type = "text" id = "bookCover">-->
-            <br>
-            <br>
-
-        </form>
-
-        <!--Main Menu-->
+        <!--remove the form and display saved books!!!!
+        Use Supabase-->
+       <div id = "readingListContainer"></div> 
+       
+       <!--Main Menu-->
         <div class = "main_menu">
         <!--add the buttons-->
             <div><a class = "homePage" href = "BookManager_Final_Project.html">Home</a></div>
@@ -46,7 +29,7 @@
             <div><a class = "helpPage" href = "BookManager_Help_Final_Project.html">Help</a></div>
             <div><a class = "readinglistPage" href = "ReadingList.html">Reading List</a></div>   
         </div>
-
+       
     </body>
 
 </html>
