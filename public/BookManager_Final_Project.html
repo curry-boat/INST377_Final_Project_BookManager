@@ -7,9 +7,8 @@
         Open Library Search API: https://openlibrary.org/search.json-->
 
         <script src = "BookManager_Final_Project.js" defer></script>
-        <!--Implementing DataTables.js-->
-        <link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/datatables.min.css">
-        <script src="https://cdn.datatables.net/3.1.8/js/dataTables.js"></script>
+        <!--Implementing Fabrics.js-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
         <!--CSS format for website design-->
         <style>
             body {
@@ -61,6 +60,8 @@
                 <a href = "BookManager_ReadingList_Final_Project.html">Reading List</a>
             </nav> -->
 
+
+
             <form onsubmit = "searchBooks(event)">
                 <label for = "bookTitle">Enter a book title:</label>
                 <input type = "text" id = "bookTitle">
@@ -97,6 +98,9 @@
                 </thead>
                 <tbody id = "bookResults"></tbody>
             </table>
+
+            <h2>Book Previews</h2>
+                <canvas id = "bookCanvas" width = "500" height = "300"></canvas>
 
             <div class = "main_menu">
                 <!--add the buttons-->
