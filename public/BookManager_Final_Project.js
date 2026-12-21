@@ -4,6 +4,18 @@
 const bookCanvas = new fabric.Canvas('bookCanvas');
 //added bookCanvas from Fabrics.js
 
+//create a function displays the top results with bookcovers
+async function displayBookPreview(book){
+    bookCanvas.clear(); // clear up previous book previews
+    const bookPreviews = new fabric.Textbox(book.title, {
+        left: 165,
+        top: 25,
+        width: 310,
+        fontSize: 24,
+        fill: 'black'
+    });
+    bookCanvas.add(bookPreviews);
+
     if (book.cover_i){
         const coverPreviewURL = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
         fabric.Image.fromURL(coverPreviewURL, function(coverImage) {
@@ -19,7 +31,7 @@ const bookCanvas = new fabric.Canvas('bookCanvas');
             bookCanvas.renderAll();
         });
     }
-
+}
 
 
 async function addToReadingList(book, readinglistButton){
@@ -135,8 +147,7 @@ async function searchBooks(event){
 
         if (storeBooksFiltered.length > 0){
             bookTable.style.display = 'table';
-            
-
+            displayBookPreview(storeBooksFiltered[0]);
         }
 
     } catch (error) {
