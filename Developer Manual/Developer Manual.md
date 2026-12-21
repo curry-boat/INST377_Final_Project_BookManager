@@ -16,10 +16,25 @@ Dependencies
 - Body Parser
 - Dotenv
 
+Bugs:
+- the book cover on the Book Preview section is moveable!!!!
+
 Running the Application:
 - Step 1: enter the command: npm start
 - open a web browser and type: http://localhost:3000
 
+The Application has four pages:
+- Home Page: allows users to search for books by entering a book’s title author’s name, publisher, translator, and publication year. The website website then retrieves specific book information from the Open Library Search API and Open Library Covers API. 
+- About Page: explains the purpose of BookManager, its features, and how it helps users find and organize their book searches.
+- Reading List Page: allows users to view and organize books that they added.
+- Help Page: provides instructions and common questions on using BookManager. 
+
+APIs Used:
+- Open Library Search API: https://openlibrary.org/search.json
+- Open Library Covers API: https://openlibrary.org/dev/docs/api/covers
+
+Testing:
+- 
 
 Limitations:
 - searching books by author, publisher, and publication year is not fully implemented
