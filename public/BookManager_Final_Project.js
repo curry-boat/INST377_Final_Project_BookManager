@@ -19,7 +19,7 @@ const bookCanvas = new fabric.Canvas('bookCanvas');
             bookCanvas.renderAll();
         });
     }
-}
+
 
 
 async function addToReadingList(book, readinglistButton){
