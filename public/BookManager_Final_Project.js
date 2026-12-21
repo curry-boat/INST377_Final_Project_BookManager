@@ -1,6 +1,8 @@
 //BookManager_FinalProject.js
 //refer to Lab 7 for planning the API
 //Need to fix the author, publisher, year search engine!!!!!
+const bookCanvas = new fabric.Canvas('bookCanvas');
+//added bookCanvas from Fabrics.js
 async function addToReadingList(book, readinglistButton){
     await fetch('/readinglist', {
         method: 'POST',
@@ -114,6 +116,7 @@ async function searchBooks(event){
 
         if (storeBooksFiltered.length > 0){
             bookTable.style.display = 'table';
+            bookCanvas.clear();
         }
 
     } catch (error) {
