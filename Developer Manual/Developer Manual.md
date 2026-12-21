@@ -15,9 +15,12 @@ Dependencies
 - Supabase
 - Body Parser
 - Dotenv
+- Express
+- jQuery
 
 Bugs:
 - the book cover on the Book Preview section is moveable!!!!
+- it may takes some time to load the book results
 
 Running the Application:
 - Step 1: enter the command: npm start
