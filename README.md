@@ -6,5 +6,5 @@ Description: BookManager is a web application that is designed to help users sea
 
 Target Browser: Chrome, Safari, Firefox
 
-Link to Developer Manual: 
+Link to Developer Manual: https://github.com/curry-boat/INST377_Final_Project_BookManager/tree/main/Developer%20Manual
 
