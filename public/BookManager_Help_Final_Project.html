@@ -2,8 +2,37 @@
 <html>
     <head>
         <title>BookManager - Help</title>
-
+        <!--Implement jQuery.js!-->
          <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+         <script>
+            $(document).ready( function() {  // or shorthand of $( function () { 
+                // Your jQuery scripts here!
+                $("#searchbookQuestion1").click(function() {
+                $("#searchbookAnswer1").slideToggle(); //displays or hides answers
+                });
+            });
+
+            $(document).ready( function() {  // or shorthand of $( function () { 
+                // Your jQuery scripts here!
+                $("#searchbookQuestion2").click(function() {
+                $("#searchbookAnswer2").slideToggle(); //displays or hides answers
+                });
+            });
+
+            $(document).ready( function() {  // or shorthand of $( function () { 
+                // Your jQuery scripts here!
+                $("#searchbookQuestion3").click(function() {
+                $("#searchbookAnswer3").slideToggle(); //displays or hides answers
+                });
+            });
+
+            $(document).ready( function() {  // or shorthand of $( function () { 
+                // Your jQuery scripts here!
+                $("#searchbookQuestion4").click(function() {
+                $("#searchbookAnswer4").slideToggle(); //displays or hides answers
+                });
+            });
+         </script>
     
     <style>
         h1{
@@ -13,6 +42,9 @@
             background-color: lightskyblue;
             font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
         }
+        #searchbookAnswer1, #searchbookAnswer2, #searchbookAnswer3, #searchbookAnswer4{
+            display: none;
+        }
     </style>
 
     </head>
@@ -20,26 +52,40 @@
 
 <body>
     <h1>Help/Frequently Asked Questions</h1>
-    <h2><u>How do I search for a book?</u></h2>
-        <h5><ul>Use the search bar on the Home page. You can search using a:
+
+    <!--trying out the jQuery.js-->
+    <button id = "searchbookQuestion1" type = "button">How do I search for a book?</button>
+    <div id = "searchbookAnswer1">
+        <p>Use the search bar on the Home page. You can search using a:</p>
+        <ul>
             <li>Book title</li>
             <li>Author's name</li>
             <li>Year published</li>
             <li>Book publisher</li>
-            After entering your search, click the Search button. 
-            BookManager will display books that match your search.
-        </ul></h5>
-        
-    <h2><u>How do I save a book?</u></h2>
-        <h5>When you find a book that you are interested in, click the Add to Reading list
-            button underneath the book.
-        </h5>
+        </ul>
+        <p>After entering your search, click the Search button. 
+            BookManager will display books that match your search.</p>
+    </div>
+    <br>
 
-    <h2><u>How do I view my saved books?</u></h2>
-        <h5>Select My Reading List from the navigation menu.</h5>
+    <button id = "searchbookQuestion2" type = "button">How do I save a book?</button>
+    <div id = "searchbookAnswer2">
+        <p>When you find a book that you are interested in, click the Add to Reading list
+            button underneath the book.</p>
+    </div>
+    <br>
 
-    <h2><u>How do I remove a book?</u></h2>
-        <h5>Go to My Reading List, find the book you want to remove, and click the Remove button.</h5>
+    <button id = "searchbookQuestion3" type = "button">How do I view my saved books?</button>
+    <div id = "searchbookAnswer3">
+        <p>Select My Reading List from the navigation menu.</p>
+    </div>
+    <br>
+
+    <button id = "searchbookQuestion4" type = "button">How do I remove a book?</button>
+    <div id = "searchbookAnswer4">
+        <p>Go to My Reading List, find the book you want to remove, and click the Remove button.</p>
+    </div>
+    <br>
 
     <div class = "main_menu">
         <!--add the buttons-->
