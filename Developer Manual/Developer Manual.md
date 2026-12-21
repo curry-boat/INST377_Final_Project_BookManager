@@ -9,7 +9,7 @@ Before installing the application, you must use Node.js, npm, Git, and the Supab
 SUPABASE_URL='https://tigqxzvjdgjtzxixdoic.supabase.co'
 SUPABASE_KEY='sb_publishable_DsORLub0l18Fje2uSRYXow_4RHLPE-B'
 
-- Configure the SUPABASE table called readinglist containing: book_title, book_author, book_publishyear, book_publisher, book_cover
+- Configure the SUPABASE table called readinglist containing: book_title, book_author, book_publish_year, book_publisher, book_cover
 
 Dependencies
 - Supabase
