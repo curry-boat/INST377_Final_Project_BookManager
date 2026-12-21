@@ -15,6 +15,7 @@ app.use(express.static(__dirname + '/public'))
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
+const readingListTable = 'readinglist';
 
 //Change it to BookManager.html
 app.get('/', (req, res) => {
@@ -76,7 +77,7 @@ app.post('/readinglist', async (req, res) => {
   //const state = req.body.state;
 
   const { data, error } = await supabase
-    .from('readinglist')
+    .from(readingListTable)
     .insert([
       {
         book_title: bookTitle,
