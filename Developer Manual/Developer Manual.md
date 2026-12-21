@@ -15,8 +15,9 @@ Dependencies
 - Supabase
 - Body Parser
 - Dotenv
-- Express
-- jQuery
+- Express.js
+- jQuery.js
+- Fabric.js
 
 Bugs:
 - the book cover on the Book Preview section is moveable!!!!
