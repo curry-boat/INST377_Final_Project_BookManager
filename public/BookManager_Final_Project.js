@@ -116,7 +116,7 @@ async function searchBooks(event){
 
         if (storeBooksFiltered.length > 0){
             bookTable.style.display = 'table';
-            bookCanvas.clear();
+            bookCanvas.clear(); // clear up previous book previews
 
             //Displaying the first book's title
             const bookPreviews = new fabric.Textbox(
