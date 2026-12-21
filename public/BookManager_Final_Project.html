@@ -7,6 +7,9 @@
         Open Library Search API: https://openlibrary.org/search.json-->
 
         <script src = "BookManager_Final_Project.js" defer></script>
+        <!--Implementing DataTables.js-->
+        <link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.8/datatables.min.css">
+        <script src="https://cdn.datatables.net/3.1.8/js/dataTables.js"></script>
         <!--CSS format for website design-->
         <style>
             body {
@@ -80,7 +83,8 @@
             </form>
             <!--Fix the format of the result table from the proposal-->
             <table id = "bookTable">
-                <tr>
+                <thead>
+                    <tr>
                     <th>Title: </th>
                     <th>Author: </th>
                     <th>Published: </th>
@@ -90,6 +94,7 @@
                     <!--Add the reading list button to every book possible
                     <input type = "submit" value = "Add to Reading List"> -->
                 </tr>
+                </thead>
                 <tbody id = "bookResults"></tbody>
             </table>
 
