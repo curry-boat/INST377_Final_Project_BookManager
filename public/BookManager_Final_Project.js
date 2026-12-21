@@ -118,18 +118,6 @@ async function searchBooks(event){
             bookTable.style.display = 'table';
             bookCanvas.clear(); // clear up previous book previews
 
-            //Displaying the first book's title
-            const bookPreviews = new fabric.Textbox(
-            storeBooksFiltered[0].title, {
-                left: 25,
-                top: 25,
-                width: 450,
-                fontSize: 24,
-                fill: 'black'
-                }
-            );
-
-            bookCanvas.add(bookPreviews);
         }
 
     } catch (error) {
