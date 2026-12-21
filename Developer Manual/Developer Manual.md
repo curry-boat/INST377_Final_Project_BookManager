@@ -5,6 +5,21 @@ Before installing the application, you must use Node.js, npm, Git, and the Supab
 - Clone GitHub repository
 - Navigate the prohect directory
 - Install and run: npm install
+- create a .env file with the SUPABASE url and key:
+SUPABASE_URL='https://tigqxzvjdgjtzxixdoic.supabase.co'
+SUPABASE_KEY='sb_publishable_DsORLub0l18Fje2uSRYXow_4RHLPE-B'
+
+- Configure the SUPABASE table called readinglist containing: book_title, book_author, book_publishyear, book_publisher, book_cover
+
+Dependencies
+- Supabase
+- Body Parser
+- Dotenv
+
+Running the Application:
+- Step 1: enter the command: npm start
+- open a web browser and type: http://localhost:3000
+
 
 Limitations:
 - searching books by author, publisher, and publication year is not fully implemented
