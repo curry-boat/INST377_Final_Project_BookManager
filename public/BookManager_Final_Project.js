@@ -117,6 +117,19 @@ async function searchBooks(event){
         if (storeBooksFiltered.length > 0){
             bookTable.style.display = 'table';
             bookCanvas.clear();
+
+            //Displaying the first book's title
+            const bookPreviews = new fabric.Textbox(
+            storeBooksFiltered[0].title, {
+                left: 25,
+                top: 25,
+                width: 450,
+                fontSize: 24,
+                fill: 'black'
+                }
+            );
+
+            bookCanvas.add(bookPreviews);
         }
 
     } catch (error) {
