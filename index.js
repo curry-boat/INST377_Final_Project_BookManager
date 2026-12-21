@@ -48,7 +48,7 @@ app.get('/books', async(req, res) => {
 app.get('/readinglist', async (req, res) => {
   console.log('Loading Reading List.....');
 
-  const { data, error } = await supabase.from('readinglist').select();
+  const { data, error } = await supabase.from(readingListTable).select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
